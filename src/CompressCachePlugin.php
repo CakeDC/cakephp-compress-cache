@@ -22,30 +22,30 @@ class CompressCachePlugin extends BasePlugin
     /**
      * @inheritDoc
      */
-    protected $name = 'CakeDC/CompressCache';
+    protected ?string $name = 'CakeDC/CompressCache';
 
     /**
      * @inheritDoc
      */
-    protected $bootstrapEnabled = false;
+    protected bool $bootstrapEnabled = false;
 
     /**
      * @inheritDoc
      */
-    protected $consoleEnabled = false;
+    protected bool $consoleEnabled = false;
 
     /**
      * @inheritDoc
      */
-    protected $middlewareEnabled = false;
+    protected bool $middlewareEnabled = false;
 
     /**
      * @inheritDoc
      */
-    protected $servicesEnabled = false;
+    protected bool $servicesEnabled = false;
 
     /**
      * @inheritDoc
      */
-    protected $routesEnabled = false;
+    protected bool $routesEnabled = false;
 }

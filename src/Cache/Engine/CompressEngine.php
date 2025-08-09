@@ -14,6 +14,9 @@ namespace CakeDC\CompressCache\Cache\Engine;
 
 use Cake\Cache\Cache;
 use Cake\Cache\CacheEngine;
+use Cake\Cache\CacheEngineInterface;
+use DateInterval;
+use Psr\SimpleCache\CacheInterface;
 use RuntimeException;
 use Throwable;
 
@@ -29,14 +32,14 @@ class CompressEngine extends CacheEngine
     /**
      * The wrapped cache engine instance.
      */
-    protected \Psr\SimpleCache\CacheInterface&\Cake\Cache\CacheEngineInterface $wrappedEngine;
+    protected CacheInterface&CacheEngineInterface $wrappedEngine;
 
     /**
      * Default configuration.
      *
      * @var array<string, mixed>
      */
-    protected $_defaultConfig = [
+    protected array $_defaultConfig = [
         'wrapped' => [], // Configuration for the actual cache engine to use
         'level' => -1,
         'warnOnWriteFailures' => true,
@@ -66,7 +69,7 @@ class CompressEngine extends CacheEngine
     /**
      * @inheritDoc
      */
-    public function get($key, $default = null): mixed
+    public function get(string $key, mixed $default = null): mixed
     {
         $compressedValue = $this->wrappedEngine->get($key);
 
@@ -84,7 +87,7 @@ class CompressEngine extends CacheEngine
                 $this->warning(sprintf(
                     'Failed to decompress cache key "%s": %s',
                     $key,
-                    $e->getMessage()
+                    $e->getMessage(),
                 ));
             }
 
@@ -95,7 +98,7 @@ class CompressEngine extends CacheEngine
     /**
      * @inheritDoc
      */
-    public function set($key, $value, $ttl = null): bool
+    public function set(string $key, mixed $value, DateInterval|int|null $ttl = null): bool
     {
         $serializedValue = serialize($value);
 
@@ -107,7 +110,7 @@ class CompressEngine extends CacheEngine
                 $this->warning(sprintf(
                     'Failed to compress data for cache key "%s": %s',
                     $key,
-                    $e->getMessage()
+                    $e->getMessage(),
                 ));
             }
 
@@ -120,7 +123,7 @@ class CompressEngine extends CacheEngine
     /**
      * @inheritDoc
      */
-    public function delete($key): bool
+    public function delete(string $key): bool
     {
         return $this->wrappedEngine->delete($key);
     }
@@ -136,7 +139,7 @@ class CompressEngine extends CacheEngine
     /**
      * @inheritDoc
      */
-    public function getMultiple($keys, $default = null): iterable
+    public function getMultiple(iterable $keys, mixed $default = null): iterable
     {
         $compressedValues = $this->wrappedEngine->getMultiple($keys);
         $results = [];
@@ -154,7 +157,7 @@ class CompressEngine extends CacheEngine
                     $this->warning(sprintf(
                         'Failed to decompress cache key "%s" in getMultiple: %s',
                         $key,
-                        $e->getMessage()
+                        $e->getMessage(),
                     ));
                 }
                 $results[$key] = $default;
@@ -167,7 +170,7 @@ class CompressEngine extends CacheEngine
     /**
      * @inheritDoc
      */
-    public function setMultiple($values, $ttl = null): bool
+    public function setMultiple(iterable $values, DateInterval|int|null $ttl = null): bool
     {
         $compressedValues = [];
         $success = true;
@@ -181,7 +184,7 @@ class CompressEngine extends CacheEngine
                     $this->warning(sprintf(
                         'Failed to compress data for cache key "%s" in setMultiple: %s',
                         $key,
-                        $e->getMessage()
+                        $e->getMessage(),
                     ));
                 }
                 $success = false; // Mark as partial failure
@@ -199,7 +202,7 @@ class CompressEngine extends CacheEngine
     /**
      * @inheritDoc
      */
-    public function deleteMultiple($keys): bool
+    public function deleteMultiple(iterable $keys): bool
     {
         return $this->wrappedEngine->deleteMultiple($keys);
     }
@@ -207,7 +210,7 @@ class CompressEngine extends CacheEngine
     /**
      * @inheritDoc
      */
-    public function has($key): bool
+    public function has(string $key): bool
     {
         return $this->wrappedEngine->has($key);
     }

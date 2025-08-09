@@ -14,6 +14,7 @@ namespace CakeDC\CompressCache\Test\TestCase\Cache\Engine;
 
 use Cake\Cache\Cache;
 use Cake\TestSuite\TestCase;
+use function Cake\Core\env;
 
 /**
  * CompressedEngineTest class
